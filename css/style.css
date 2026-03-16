@@ -1,0 +1,584 @@
+/* ========================================
+   BOUNCE GAME - STYLES
+   Nokia Retro Green Aesthetic
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap');
+
+:root {
+    --nokia-dark: #1a1a2e;
+    --nokia-green: #43b581;
+    --nokia-green-light: #5edc8e;
+    --nokia-green-dark: #2d8a5e;
+    --nokia-bg: #0d1117;
+    --nokia-surface: #161b22;
+    --nokia-border: #30363d;
+    --nokia-text: #e6edf3;
+    --nokia-text-dim: #8b949e;
+    --nokia-accent: #ff6b35;
+    --nokia-danger: #f85149;
+    --nokia-gold: #ffd700;
+    --nokia-silver: #c0c0c0;
+    --nokia-bronze: #cd7f32;
+    --glow-green: 0 0 20px rgba(67, 181, 129, 0.4);
+    --glow-accent: 0 0 20px rgba(255, 107, 53, 0.4);
+    --font-pixel: 'Press Start 2P', monospace;
+    --font-ui: 'Inter', sans-serif;
+    --transition-fast: 0.15s ease;
+    --transition-med: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--nokia-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: var(--font-ui);
+    color: var(--nokia-text);
+    overflow: hidden;
+    user-select: none;
+}
+
+/* ---- Game Wrapper ---- */
+#game-wrapper {
+    position: relative;
+    width: 800px;
+    height: 500px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 
+        0 0 0 2px var(--nokia-border),
+        0 0 40px rgba(67, 181, 129, 0.15),
+        0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+#game-canvas {
+    display: block;
+    background: #0a0e14;
+    width: 100%;
+    height: 100%;
+}
+
+/* ---- Menu Screens ---- */
+.menu-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.menu-screen.active {
+    display: flex;
+}
+
+.nokia-frame {
+    text-align: center;
+    padding: 30px 40px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, #0a1a0f 0%, #0d2418 30%, #0a1a0f 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.nokia-frame::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(ellipse at 50% 0%, rgba(67, 181, 129, 0.08) 0%, transparent 60%),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(67, 181, 129, 0.015) 2px,
+            rgba(67, 181, 129, 0.015) 4px
+        );
+    pointer-events: none;
+}
+
+/* ---- Title / Logo ---- */
+.menu-title {
+    margin-bottom: 40px;
+}
+
+.bounce-logo {
+    font-family: var(--font-pixel);
+    font-size: 48px;
+    color: var(--nokia-green);
+    text-shadow: 
+        0 0 10px rgba(67, 181, 129, 0.6),
+        0 0 30px rgba(67, 181, 129, 0.3),
+        0 4px 0 var(--nokia-green-dark);
+    letter-spacing: 8px;
+    animation: titlePulse 3s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+    0%, 100% { text-shadow: 0 0 10px rgba(67,181,129,0.6), 0 0 30px rgba(67,181,129,0.3), 0 4px 0 #2d8a5e; }
+    50% { text-shadow: 0 0 20px rgba(67,181,129,0.8), 0 0 50px rgba(67,181,129,0.4), 0 4px 0 #2d8a5e; }
+}
+
+.menu-subtitle {
+    font-family: var(--font-pixel);
+    font-size: 12px;
+    color: var(--nokia-text-dim);
+    margin-top: 10px;
+    letter-spacing: 4px;
+}
+
+/* ---- Menu Buttons ---- */
+.menu-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.menu-btn {
+    font-family: var(--font-pixel);
+    font-size: 11px;
+    padding: 14px 36px;
+    background: linear-gradient(180deg, rgba(67, 181, 129, 0.15) 0%, rgba(67, 181, 129, 0.05) 100%);
+    color: var(--nokia-green);
+    border: 1px solid rgba(67, 181, 129, 0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+    min-width: 260px;
+    text-align: left;
+    letter-spacing: 1px;
+}
+
+.menu-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(67, 181, 129, 0.1), transparent);
+    transition: left 0.4s ease;
+}
+
+.menu-btn:hover {
+    background: linear-gradient(180deg, rgba(67, 181, 129, 0.3) 0%, rgba(67, 181, 129, 0.15) 100%);
+    border-color: var(--nokia-green);
+    box-shadow: var(--glow-green);
+    transform: translateY(-1px);
+}
+
+.menu-btn:hover::before {
+    left: 100%;
+}
+
+.menu-btn:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+.btn-icon {
+    margin-right: 10px;
+    font-style: normal;
+}
+
+.menu-footer {
+    font-family: var(--font-pixel);
+    font-size: 8px;
+    color: var(--nokia-text-dim);
+    opacity: 0.5;
+    letter-spacing: 2px;
+}
+
+/* ---- Screen Title ---- */
+.screen-title {
+    font-family: var(--font-pixel);
+    font-size: 18px;
+    color: var(--nokia-green);
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(67, 181, 129, 0.4);
+    letter-spacing: 3px;
+}
+
+/* ---- Level Grid ---- */
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+    max-width: 440px;
+}
+
+.level-tile {
+    width: 95px;
+    height: 80px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+    font-family: var(--font-pixel);
+}
+
+.level-tile.unlocked {
+    background: linear-gradient(180deg, rgba(67, 181, 129, 0.2), rgba(67, 181, 129, 0.05));
+    border: 1px solid rgba(67, 181, 129, 0.4);
+    color: var(--nokia-green);
+}
+
+.level-tile.unlocked:hover {
+    background: linear-gradient(180deg, rgba(67, 181, 129, 0.35), rgba(67, 181, 129, 0.15));
+    box-shadow: var(--glow-green);
+    transform: translateY(-2px);
+}
+
+.level-tile.locked {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--nokia-text-dim);
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+.level-num {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.level-stars {
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.level-stars .earned {
+    color: var(--nokia-gold);
+}
+
+.level-tile.locked .lock-icon {
+    font-size: 16px;
+    opacity: 0.4;
+}
+
+/* ---- Settings ---- */
+.settings-list {
+    width: 320px;
+    margin-bottom: 24px;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(67, 181, 129, 0.1);
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    color: var(--nokia-text-dim);
+}
+
+.toggle-btn {
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    padding: 6px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border: 1px solid;
+}
+
+.toggle-btn[data-on="true"] {
+    background: rgba(67, 181, 129, 0.2);
+    border-color: var(--nokia-green);
+    color: var(--nokia-green);
+}
+
+.toggle-btn[data-on="false"] {
+    background: rgba(248, 81, 73, 0.1);
+    border-color: var(--nokia-danger);
+    color: var(--nokia-danger);
+}
+
+.controls-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 12px;
+    border: none;
+}
+
+.controls-title {
+    color: var(--nokia-green);
+    margin-bottom: 4px;
+}
+
+.control-row {
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+kbd {
+    background: rgba(67, 181, 129, 0.15);
+    border: 1px solid rgba(67, 181, 129, 0.3);
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-family: var(--font-pixel);
+    font-size: 8px;
+    color: var(--nokia-green);
+}
+
+.back-btn {
+    margin-top: auto;
+    min-width: 160px;
+    text-align: center;
+}
+
+/* ---- HUD ---- */
+.hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, transparent 100%);
+    z-index: 5;
+    pointer-events: none;
+    transition: opacity var(--transition-med);
+}
+
+.hud.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hud-left, .hud-right {
+    display: flex;
+    gap: 20px;
+}
+
+.hud-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-pixel);
+    font-size: 10px;
+}
+
+.hud-icon {
+    font-size: 14px;
+    color: var(--nokia-green);
+}
+
+.hud-icon.ring-icon {
+    color: var(--nokia-gold);
+    animation: ringPulse 2s ease-in-out infinite;
+}
+
+@keyframes ringPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+.hud-value {
+    color: var(--nokia-text);
+}
+
+.hud-center {
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    color: var(--nokia-green);
+    letter-spacing: 2px;
+    text-shadow: 0 0 5px rgba(67,181,129,0.3);
+}
+
+/* ---- Overlay Screens ---- */
+.overlay-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    transition: opacity var(--transition-med);
+}
+
+.overlay-screen.hidden {
+    display: none;
+}
+
+.overlay-box {
+    background: linear-gradient(180deg, #131a24 0%, #0d1117 100%);
+    border: 1px solid rgba(67, 181, 129, 0.25);
+    border-radius: 12px;
+    padding: 32px 40px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(67, 181, 129, 0.1);
+    min-width: 300px;
+}
+
+.overlay-box h2 {
+    font-family: var(--font-pixel);
+    font-size: 20px;
+    color: var(--nokia-green);
+    margin-bottom: 24px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(67,181,129,0.4);
+}
+
+.overlay-box .menu-btn {
+    margin-bottom: 8px;
+    width: 100%;
+    text-align: center;
+}
+
+/* ---- Game Over ---- */
+.game-over-title {
+    color: var(--nokia-danger) !important;
+    text-shadow: 0 0 10px rgba(248,81,73,0.4) !important;
+}
+
+.game-over-msg {
+    font-family: var(--font-pixel);
+    font-size: 9px;
+    color: var(--nokia-text-dim);
+    margin-bottom: 20px;
+}
+
+/* ---- Level Complete ---- */
+.level-complete-title {
+    color: var(--nokia-gold) !important;
+    text-shadow: 0 0 15px rgba(255,215,0,0.4) !important;
+}
+
+.level-complete-box {
+    min-width: 340px;
+}
+
+.level-stats {
+    margin-bottom: 20px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 16px;
+    font-family: var(--font-pixel);
+    font-size: 9px;
+    color: var(--nokia-text-dim);
+    border-bottom: 1px solid rgba(67,181,129,0.08);
+}
+
+.stat-row span:last-child {
+    color: var(--nokia-green);
+}
+
+.star-display {
+    margin-bottom: 24px;
+    font-size: 28px;
+}
+
+.star {
+    color: var(--nokia-border);
+    margin: 0 4px;
+    transition: all 0.5s ease;
+}
+
+.star.earned {
+    color: var(--nokia-gold);
+    text-shadow: 0 0 10px rgba(255,215,0,0.5);
+    animation: starPop 0.5s ease;
+}
+
+@keyframes starPop {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* ---- Level Intro ---- */
+.level-intro-box {
+    background: linear-gradient(180deg, rgba(13,26,15,0.95), rgba(10,14,20,0.95));
+    border-color: rgba(67,181,129,0.4);
+}
+
+.level-intro-title {
+    font-size: 28px !important;
+    margin-bottom: 8px !important;
+}
+
+.level-intro-subtitle {
+    font-family: var(--font-pixel);
+    font-size: 11px;
+    color: var(--nokia-green-light);
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+}
+
+.level-intro-hint {
+    font-family: var(--font-pixel);
+    font-size: 8px;
+    color: var(--nokia-text-dim);
+    margin-bottom: 20px;
+}
+
+.intro-countdown {
+    font-family: var(--font-pixel);
+    font-size: 48px;
+    color: var(--nokia-green);
+    text-shadow: 0 0 20px rgba(67,181,129,0.6);
+    animation: countdownPulse 1s ease-in-out infinite;
+}
+
+@keyframes countdownPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); opacity: 0.8; }
+}
+
+/* ---- Animations ---- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.overlay-box {
+    animation: fadeIn 0.3s ease;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--nokia-bg); }
+::-webkit-scrollbar-thumb { background: var(--nokia-green-dark); border-radius: 3px; }

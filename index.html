@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bounce - Classic Nokia Game</title>
+    <meta name="description" content="A faithful recreation of the classic Nokia Bounce 2001 game. Navigate a bouncing ball through challenging levels, collect rings, and avoid spikes!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-wrapper">
+        <canvas id="game-canvas" width="800" height="500"></canvas>
+        
+        <!-- Main Menu -->
+        <div id="main-menu" class="menu-screen active">
+            <div class="nokia-frame">
+                <div class="menu-title">
+                    <div class="bounce-logo">BOUNCE</div>
+                    <div class="menu-subtitle">Classic 2001</div>
+                </div>
+                <div class="menu-options">
+                    <button class="menu-btn" id="btn-play" data-sound="click">
+                        <span class="btn-icon">▶</span> New Game
+                    </button>
+                    <button class="menu-btn" id="btn-continue" data-sound="click">
+                        <span class="btn-icon">↻</span> Continue
+                    </button>
+                    <button class="menu-btn" id="btn-levels" data-sound="click">
+                        <span class="btn-icon">☰</span> Level Select
+                    </button>
+                    <button class="menu-btn" id="btn-settings" data-sound="click">
+                        <span class="btn-icon">⚙</span> Settings
+                    </button>
+                </div>
+                <div class="menu-footer">Arrow Keys / WASD to move</div>
+            </div>
+        </div>
+
+        <!-- Level Select -->
+        <div id="level-select" class="menu-screen">
+            <div class="nokia-frame">
+                <h2 class="screen-title">SELECT LEVEL</h2>
+                <div class="level-grid" id="level-grid"></div>
+                <button class="menu-btn back-btn" id="btn-back-levels">
+                    <span class="btn-icon">←</span> Back
+                </button>
+            </div>
+        </div>
+
+        <!-- Settings -->
+        <div id="settings-screen" class="menu-screen">
+            <div class="nokia-frame">
+                <h2 class="screen-title">SETTINGS</h2>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <span>Sound Effects</span>
+                        <button class="toggle-btn" id="toggle-sfx" data-on="true">ON</button>
+                    </div>
+                    <div class="setting-item">
+                        <span>Music</span>
+                        <button class="toggle-btn" id="toggle-music" data-on="true">ON</button>
+                    </div>
+                    <div class="setting-item controls-info">
+                        <div class="controls-title">Controls</div>
+                        <div class="control-row"><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> Move</div>
+                        <div class="control-row"><kbd>↑</kbd> or <kbd>W</kbd> Jump Boost</div>
+                        <div class="control-row"><kbd>P</kbd> or <kbd>Esc</kbd> Pause</div>
+                    </div>
+                </div>
+                <button class="menu-btn back-btn" id="btn-back-settings">
+                    <span class="btn-icon">←</span> Back
+                </button>
+            </div>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud" class="hud hidden">
+            <div class="hud-left">
+                <div class="hud-item" id="hud-lives">
+                    <span class="hud-icon">●</span>
+                    <span class="hud-value" id="lives-count">3</span>
+                </div>
+                <div class="hud-item" id="hud-rings">
+                    <span class="hud-icon ring-icon">◎</span>
+                    <span class="hud-value"><span id="rings-collected">0</span>/<span id="rings-total">0</span></span>
+                </div>
+            </div>
+            <div class="hud-center">
+                <span class="hud-level" id="hud-level-name">Level 1</span>
+            </div>
+            <div class="hud-right">
+                <div class="hud-item">
+                    <span class="hud-icon">★</span>
+                    <span class="hud-value" id="hud-score">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pause-menu" class="overlay-screen hidden">
+            <div class="overlay-box">
+                <h2>PAUSED</h2>
+                <button class="menu-btn" id="btn-resume">
+                    <span class="btn-icon">▶</span> Resume
+                </button>
+                <button class="menu-btn" id="btn-restart">
+                    <span class="btn-icon">↻</span> Restart Level
+                </button>
+                <button class="menu-btn" id="btn-quit">
+                    <span class="btn-icon">✕</span> Quit to Menu
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Over -->
+        <div id="game-over" class="overlay-screen hidden">
+            <div class="overlay-box">
+                <h2 class="game-over-title">GAME OVER</h2>
+                <p class="game-over-msg" id="game-over-msg">You ran out of lives!</p>
+                <button class="menu-btn" id="btn-retry">
+                    <span class="btn-icon">↻</span> Retry
+                </button>
+                <button class="menu-btn" id="btn-quit-gameover">
+                    <span class="btn-icon">✕</span> Quit to Menu
+                </button>
+            </div>
+        </div>
+
+        <!-- Level Complete -->
+        <div id="level-complete" class="overlay-screen hidden">
+            <div class="overlay-box level-complete-box">
+                <h2 class="level-complete-title">LEVEL COMPLETE!</h2>
+                <div class="level-stats">
+                    <div class="stat-row">
+                        <span>Rings</span>
+                        <span id="stat-rings">10/10</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Lives Remaining</span>
+                        <span id="stat-lives">3</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Score</span>
+                        <span id="stat-score">1500</span>
+                    </div>
+                </div>
+                <div class="star-display" id="star-display">
+                    <span class="star earned">★</span>
+                    <span class="star earned">★</span>
+                    <span class="star">★</span>
+                </div>
+                <button class="menu-btn" id="btn-next-level">
+                    <span class="btn-icon">▶</span> Next Level
+                </button>
+                <button class="menu-btn" id="btn-quit-complete">
+                    <span class="btn-icon">☰</span> Level Select
+                </button>
+            </div>
+        </div>
+
+        <!-- Level Intro -->
+        <div id="level-intro" class="overlay-screen hidden">
+            <div class="overlay-box level-intro-box">
+                <h2 class="level-intro-title" id="intro-level-name">Level 1</h2>
+                <p class="level-intro-subtitle" id="intro-level-subtitle">Underground Caves</p>
+                <p class="level-intro-hint" id="intro-level-hint">Collect all rings to unlock the exit!</p>
+                <div class="intro-countdown" id="intro-countdown">3</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/save.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/collision.js"></script>
+    <script src="js/objects.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
